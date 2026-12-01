@@ -1,4 +1,4 @@
-"""Supplementary Fig. X f, g: the 170 informative four-allele peaks of Fig. 4c.
+"""Supplementary Fig. 4 f, g: the 170 informative four-allele peaks of Fig. 4c.
 
 f  Driver-variant effect on the driver vs the non-driver haplotype (as Fig. 4c); dark = driver test q < 0.05.
 g  Haplotype effect (driver - non-driver haplotype) with vs without the driver variant; coloured are the peaks with a

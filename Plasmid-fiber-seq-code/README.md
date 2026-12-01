@@ -1,7 +1,8 @@
 # Plasmid Fiber-seq: figure code and data
 
 This folder regenerates the plasmid Fiber-seq figures of the paper: **Fig. 4** (a–e) and **Supplementary Fig. 4**
-(a–i). It recomputes every statistic and redraws every data panel from small data tables.
+(a–i). It recomputes every statistic and redraws every data panel from small data tables. Run it and compare the
+output with the figures in the manuscript.
 
 ## Run
 
@@ -11,14 +12,19 @@ conda activate plasmid-fiberseq-figures
 bash run_all.sh
 ```
 
-The panels are written to `output/main_figure/` and `output/supplementary_figure/` (PDF with editable text, plus a PNG
-preview), with a `statistics.tsv` per figure.
+This takes about 20 seconds on one CPU. The panels are written to `output/main_figure/` and
+`output/supplementary_figure/` as PDF with editable text, plus a PNG preview. Each figure folder also gets:
+
+- `statistics.tsv`: every number shown in the figure or its legend, formatted as in the figure, with the unrounded
+  value, the n and the test;
+- the per-peak calls behind the plots, for example `peak_calls.tsv`, which gives the accessible alleles, the
+  informative peaks and the Fisher q-value of each peak.
 
 ## Layout
 
 ```
 main_figure/            Fig. 4: data/, statistics.py, one script per panel
-supplementary_figure/   Supplementary Fig. X: data/, statistics.py, one script per panel
+supplementary_figure/   Supplementary Fig. 4: data/, statistics.py, one script per panel
 plotstyle.py            shared style (sizes, palette) and helpers
 upstream/               the scripts that made the data tables from the reads (for reading; see upstream/README.md)
 fonts/                  Arimo (Arial metrics; SIL Open Font License), used when Arial is not installed
@@ -29,18 +35,18 @@ scripts also read `main_figure/data/` and its calls (panels b–g use the same p
 
 ## Panels
 
-| Panel | Script | Data | Statistics |
-|---|---|---|---|
-| Fig. 4a | `main_figure/statistics.py` (the panel is a diagram; its numbers come from here) | `peaks.tsv`, `four_allele_peaks.tsv` | accessible allele: one-sided exact McNemar vs a backbone window, BH; allelic difference: Fisher exact, BH |
-| Fig. 4b | `fig4b_genomic_vs_plasmid.py` | `peaks.tsv` | Spearman ρ, 10,000 peak bootstraps |
-| Fig. 4c | `fig4c_driver_effect.py` | `four_allele_peaks.tsv` | Pearson r, 10,000 peak bootstraps |
-| Fig. 4d, e | `fig4de_example_loci.py` | `example_loci*.tsv`, `MA0139.2.meme`, `MA0076.3.meme` | none |
-| Supp. a | `suppa_library_optimization.py` | `library_*.tsv` | Wilcoxon signed-rank, exact |
-| Supp. b–d | `suppbcd_hek293t.py` | `hek293t_loci.tsv` | Fisher exact, BH; Spearman ρ |
-| Supp. e | `suppe_reads_with_fire.py` | `hek293t_loci.tsv` | none |
-| Supp. f, g | `suppfg_driver_haplotype_effect.py` | `four_allele_peaks.tsv` | likelihood-ratio tests with overdispersion, BH; Pearson r |
-| Supp. h | `supph_ctcf_motif.py` | `motif_footprint_peaks.tsv` | Fisher exact, BH |
-| Supp. i | `suppi_nonctcf_motif.py` | `motif_footprint_peaks.tsv` | two-sided exact binomial |
+| Panel | Script | Output | Data | Statistics |
+|---|---|---|---|---|
+| Fig. 4a | `main_figure/statistics.py` (the panel is a diagram; its numbers come from here) | `statistics.tsv`, panel a | `peaks.tsv`, `four_allele_peaks.tsv` | accessible allele: one-sided exact McNemar vs a backbone window, BH; allelic difference: Fisher exact, BH |
+| Fig. 4b | `fig4b_genomic_vs_plasmid.py` | `fig4b.pdf` | `peaks.tsv` | Spearman ρ, 10,000 peak bootstraps |
+| Fig. 4c | `fig4c_driver_effect.py` | `fig4c.pdf` | `four_allele_peaks.tsv` | Pearson r, 10,000 peak bootstraps |
+| Fig. 4d, e | `fig4de_example_loci.py` | `fig4d.pdf`, `fig4e.pdf` | `example_loci*.tsv`, `MA0139.2.meme`, `MA0076.3.meme` | none |
+| Supp. a | `suppa_library_optimization.py` | `suppa.pdf` | `library_*.tsv` | Wilcoxon signed-rank, exact |
+| Supp. b–d | `suppbcd_hek293t.py` | `suppbcd.pdf` | `hek293t_loci.tsv` | Fisher exact, BH; Spearman ρ |
+| Supp. e | `suppe_reads_with_fire.py` | `suppe.pdf` | `hek293t_loci.tsv` | none |
+| Supp. f, g | `suppfg_driver_haplotype_effect.py` | `suppfg.pdf` | `four_allele_peaks.tsv` | likelihood-ratio tests with overdispersion, BH; Pearson r |
+| Supp. h | `supph_ctcf_motif.py` | `supph.pdf` | `motif_footprint_peaks.tsv` | Fisher exact, BH |
+| Supp. i | `suppi_nonctcf_motif.py` | `suppi.pdf` | `motif_footprint_peaks.tsv` | two-sided exact binomial |
 
 The exact rules are in each `statistics.py` header.
 

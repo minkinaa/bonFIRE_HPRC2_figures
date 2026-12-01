@@ -1,4 +1,4 @@
-"""Supplementary Fig. X a: plasmid Fiber-seq library optimisation.
+"""Supplementary Fig. 4 a: plasmid Fiber-seq library optimisation.
 
 Left: +SV40 / -SV40 full-length read ratio per construct before and after transfection into HEK293T (lines join one
 construct; bars, medians). Middle: nucleosomes per read on +SV40 and -SV40 constructs after transfection (1-nucleosome

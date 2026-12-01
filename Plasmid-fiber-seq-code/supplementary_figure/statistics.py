@@ -1,4 +1,4 @@
-"""Supplementary Fig. X statistics, recomputed from the counts in data/ and main_figure/data/.
+"""Supplementary Fig. 4 statistics, recomputed from the counts in data/ and main_figure/data/.
 
 Run main_figure/statistics.py first: panels b-g use its per-peak calls (informative peaks, plasmid dFIRE and its
 Fisher q) and its four-allele table.

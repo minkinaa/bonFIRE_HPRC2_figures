@@ -1,4 +1,4 @@
-"""Supplementary Fig. X h: the 200 FIRE-significant informative peaks where the driver variant gains or loses a CTCF
+"""Supplementary Fig. 4 h: the 200 FIRE-significant informative peaks where the driver variant gains or loses a CTCF
 motif. Change in TF-footprint occupancy over the motif (left) and in FIRE (middle) between the alleles with and
 without the driver variant, and the two against each other (right). Open circles: footprint change not significant
 (BH q >= 0.05). Numbers: peaks above / below zero. Horizontal jitter: uniform +/- 0.28, seed 1.

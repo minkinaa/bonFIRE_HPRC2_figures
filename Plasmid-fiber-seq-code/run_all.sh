@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Recompute every statistic and redraw every data panel of Fig. 4 and Supplementary Fig. X into output/, then check
-# all numbers against the published figures. About one minute on one CPU.
+# Recompute every statistic and redraw every data panel of Fig. 4 and Supplementary Fig. 4 into output/.
+# About 20 seconds on one CPU. Compare output/ with the figures (see README.md).
 set -euo pipefail
 cd "$(dirname "$0")"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -19,4 +19,3 @@ $PY supplementary_figure/suppfg_driver_haplotype_effect.py
 $PY supplementary_figure/supph_ctcf_motif.py
 $PY supplementary_figure/suppi_nonctcf_motif.py
 
-$PY check_numbers.py

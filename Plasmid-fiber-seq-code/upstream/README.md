@@ -1,7 +1,7 @@
 # Upstream: from reads to the data tables
 
-These are verbatim copies of the scripts that turned the sequencing data into the tables in
-`main_figure/data/` and `supplementary_figure/data/`. They are here so every step can be read. They will not run
+These are copies, as run, of the scripts that turned the sequencing data into the tables in
+`main_figure/data/` and `supplementary_figure/data/` (one comment naming a journal was removed). They are here so every step can be read. They will not run
 outside the lab's cluster: paths point to the original project folders, and the inputs are BAM files (see
 "Raw data" in the main README). Script headers describe each script's inputs, outputs and rules. They also refer to
 the project's analysis log, which is not included here.

@@ -1,4 +1,4 @@
-"""Supplementary Fig. X e: reads with FIRE (%) on the less and the more accessible HPRC allele of each peak, in HPRC
+"""Supplementary Fig. 4 e: reads with FIRE (%) on the less and the more accessible HPRC allele of each peak, in HPRC
 (genomic), on the plasmid and at the endogenous locus in HEK293T, for the HEK293T-comparable peaks (top: informative,
 n = 134; bottom: non-informative, n = 252). Thin lines, one peak (raster); vertical bars, interquartile range;
 thick lines join the medians. The more accessible allele is the one with the higher HPRC FIRE share.

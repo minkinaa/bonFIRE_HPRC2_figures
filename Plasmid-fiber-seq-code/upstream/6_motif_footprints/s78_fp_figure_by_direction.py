@@ -17,7 +17,7 @@ Per row:
   3  dOcc vs dFIRE.
   Colour = motif gained (petrol) / lost (orange), the colour of a peak in every panel; filled = significant footprint
   change, open = not significant. Horizontal jitter: uniform +/- 0.28, numpy seed 1 (x positions in the Source Data).
-Geometry: Nature double column, 183 mm; Arimo renamed Arial in the SVG; commit + date in the file metadata.
+Geometry: double column, 183 mm; Arimo renamed Arial in the SVG; commit + date in the file metadata.
 Outputs output/plasmid_background/motif_footprint<motif_db.TAG>/figure/{fig_motif_footprint_by_direction.svg, .pdf, .png,
   fig_motif_footprint_by_direction_source_data.xlsx, by_direction_source_{points,counts}.tsv,
   by_direction_text_numbers.tsv, by_direction_sensitivity.tsv}; preview <figure>/walkthrough/90_motif_footprint_by_direction.png

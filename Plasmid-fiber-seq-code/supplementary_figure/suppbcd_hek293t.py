@@ -1,4 +1,4 @@
-"""Supplementary Fig. X b-d: allelic differences at the endogenous loci in HEK293T.
+"""Supplementary Fig. 4 b-d: allelic differences at the endogenous loci in HEK293T.
 
 b  Share of informative and non-informative peaks that can be compared in HEK293T (both natural alleles present,
    >= 10 reads each).

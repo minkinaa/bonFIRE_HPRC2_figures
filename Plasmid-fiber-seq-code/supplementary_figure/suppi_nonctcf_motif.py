@@ -1,4 +1,4 @@
-"""Supplementary Fig. X i: the 239 FIRE-significant informative peaks whose strongest motif change is not CTCF.
+"""Supplementary Fig. 4 i: the 239 FIRE-significant informative peaks whose strongest motif change is not CTCF.
 
 Left: change in TF-footprint occupancy vs FIRE (open = footprint change not significant; numbers = occupancy-changed
 peaks per quadrant). Right: share of peaks whose FIRE change (all peaks) or footprint change (occupancy-changed peaks)

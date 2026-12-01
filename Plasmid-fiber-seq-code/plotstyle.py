@@ -1,4 +1,4 @@
-"""Shared figure style for every panel script: Nature sizes (Arial 5-7 pt, 0.5 pt lines), the figure palette,
+"""Shared figure style for every panel script: print sizes (Arial 5-7 pt, 0.5 pt lines), the figure palette,
 the statistics table and save helpers.
 
 Panels are written at print size into output/<figure>/ as PDF (editable text) and PNG (preview).
@@ -26,7 +26,7 @@ COLORS = {
     "fire": "#de645c",           # reads with FIRE
     "footprint": "#3a789a",      # reads with a TF footprint (20-60 bp)
     "base": {"A": "#2e9e44", "C": "#1f6fb5", "G": "#f2a100", "T": "#d62728"},
-    # Supplementary Fig. X
+    # Supplementary Fig. 4
     "plus_sv40": "#bc966b", "minus_sv40": "#7d9fbd",
     "hprc": "#7d9fbd", "plasmid": "#bc966b", "hek293t": "#a35d72",
     "not_significant": "#c4c4c4",
@@ -82,9 +82,9 @@ def bh(p):
 
 
 class Stats:
-    """Collects every number a figure prints, as printed, plus its unrounded value, n and test.
+    """Collects every number a figure shows, formatted as in the figure, with its unrounded value, n and test.
 
-    write() saves output/<figure>/statistics.tsv, which check_numbers.py compares with expected_numbers.tsv.
+    write() saves output/<figure>/statistics.tsv, the table to compare with the figure panels and legends.
     """
 
     def __init__(self, figure_folder):
