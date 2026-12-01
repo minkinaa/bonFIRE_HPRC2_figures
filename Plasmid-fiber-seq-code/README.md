@@ -25,6 +25,7 @@ This takes about 20 seconds on one CPU. The panels are written to `output/main_f
 main_figure/            Fig. 4: data/, statistics.py, one script per panel
 supplementary_figure/   Supplementary Fig. 4: data/, statistics.py, one script per panel
 plotstyle.py            shared style (sizes, palette) and helpers
+references/             plasmid reference sequences for the SRA reads (see references/README.md)
 upstream/               the scripts that made the data tables from the reads (for reading; see upstream/README.md)
 fonts/                  Arimo (Arial metrics; SIL Open Font License), used when Arial is not installed
 ```
