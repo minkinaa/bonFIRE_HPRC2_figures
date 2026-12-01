@@ -1,0 +1,3 @@
+panel	peak	motif	jaspar_id	motif_strand	insert_length_bp	y_max_pct	band_from_bp	band_to_bp	logo_driver_plus	logo_nondriver_minus	logo_first_motif_column
+d	chr2_130366087_130366267	CTCF	MA0139.2	+	179	90	-11.5	4.5	TTGGGCTGCAGGGGG-CGCCAT	TTGGGCTGCAGGGGGGCGCCAT	3
+e	chr12_9266379_9266604	ETS	MA0076.3	-	225	90	-60.5	-51.5	ATTCCGGAGGTGGAG	ATTCCGGAAGTGGAG	3

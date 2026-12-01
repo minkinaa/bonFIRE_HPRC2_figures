@@ -1,0 +1,8 @@
+construct	before_reads_minus_sv40	before_reads_plus_sv40	after_reads_minus_sv40	after_reads_plus_sv40
+HERV	4509	4524	10220	30336
+chr1_seq1	2732	7008	11238	57986
+chr1_seq2	3309	4483	9685	55452
+chr6_seq1	2762	4518	11008	68341
+chr6_seq2	2558	4669	10996	52233
+chr12_seq1	3069	4100	10874	58824
+chr12_seq2	4114	6175	5156	77686

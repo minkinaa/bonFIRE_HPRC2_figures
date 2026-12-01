@@ -1,0 +1,9 @@
+panel	bp	driver_variant	driver_hap_allele	nondriver_hap_allele	rarer_on
+d	-34	False	A	C	driver
+d	-5	True	-	G	driver
+d	23	False	G	T	driver
+e	-112	False	G	A	nondriver
+e	-69	False	G	A	nondriver
+e	-55	True	G	A	tie
+e	33	False	T	G	nondriver
+e	51	False	G	C	nondriver
