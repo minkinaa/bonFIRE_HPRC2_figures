@@ -1,8 +1,7 @@
 # Plasmid Fiber-seq: figure code and data
 
 This folder regenerates the plasmid Fiber-seq figures of the paper: **Fig. 4** (a–e) and **Supplementary Fig. 4**
-(a–i). It recomputes every statistic and redraws every data panel from small data tables. Run it and compare the
-output with the figures in the manuscript.
+(a–i). It recomputes every statistic and redraws every data panel from small data tables. 
 
 ## Run
 
