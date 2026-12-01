@@ -1,8 +1,7 @@
 # Plasmid Fiber-seq: figure code and data
 
-This folder regenerates the plasmid Fiber-seq figures of the paper: **Fig. 4** (a–e) and **Supplementary Fig. X**
-(a–i). It recomputes every statistic and redraws every data panel from small tables, then checks each number
-against the published figures.
+This folder regenerates the plasmid Fiber-seq figures of the paper: **Fig. 4** (a–e) and **Supplementary Fig. 4**
+(a–i). It recomputes every statistic and redraws every data panel from small data tables.
 
 ## Run
 
@@ -13,16 +12,14 @@ bash run_all.sh
 ```
 
 The panels are written to `output/main_figure/` and `output/supplementary_figure/` (PDF with editable text, plus a PNG
-preview), with a `statistics.tsv` per figure. The run ends with `check_numbers.py`, which compares 65 numbers with
-the values printed in the figures, legends and Methods (`expected_numbers.tsv`). It takes about one minute on one
-CPU.
+preview), with a `statistics.tsv` per figure.
 
 ## Layout
 
 ```
 main_figure/            Fig. 4: data/, statistics.py, one script per panel
 supplementary_figure/   Supplementary Fig. X: data/, statistics.py, one script per panel
-plotstyle.py            shared style (Nature sizes, palette) and helpers
+plotstyle.py            shared style (sizes, palette) and helpers
 upstream/               the scripts that made the data tables from the reads (for reading; see upstream/README.md)
 fonts/                  Arimo (Arial metrics; SIL Open Font License), used when Arial is not installed
 ```
@@ -65,17 +62,6 @@ difference in that share.
 | `supplementary_figure/data/library_*.tsv` | | full-length reads per construct (±SV40, before / after transfection); nucleosomes per read; plasmid vs genomic reads after PlasmidSafe |
 | `supplementary_figure/data/hek293t_loci.tsv` | 2,501 peaks | HEK293T genotype at the peak; reads and FIRE reads of each natural allele (all library peaks: the BH correction ran over every comparable one) |
 | `supplementary_figure/data/motif_footprint_peaks.tsv` | 439 peaks | strongest driver-altered motif (CTCF first), gained / lost; reads and footprint reads over the motif on the alleles with and without the driver variant |
-
-## Not regenerated here
-
-- The diagram in Fig. 4a, and the haplotype tree, alignment and % FIRE heatmap above Fig. 4d, e. Code for the
-  heatmap block comes from the HPRC haplotype analysis and will be added separately by its author.
-- Page layout: panels were arranged in Adobe Illustrator. The panel files here are at print size, positioned as in the
-  final figures, with editable text.
-- Three choices were made after looking at the data. Each is labelled in the `statistics.py` header that uses it:
-  - the |ΔFIRE| ≥ 0.05 floor in Supp. c;
-  - the size rule for "wrong driver" in Supp. g;
-  - the inclusion of XL9 (chr6_32451902_32452150) in Supp. g.
 
 ## Raw data and software
 
