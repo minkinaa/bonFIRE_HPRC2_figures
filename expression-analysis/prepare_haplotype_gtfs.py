@@ -16,7 +16,7 @@ Requires Python >=3.9 and gffread on PATH; no third-party Python packages.
 Source annotations are read-only. Output GTFs are written atomically.
 
 Example:
-  python prepare_haplotype_gtfs.py HPRC_integrated.fofn updated_gtfs 8 --remove-genes HLA-DRB9 HLA-DPA3 MICB HLA-DRB5 HLA-DRB6
+  python prepare_haplotype_gtfs.py HPRC_integrated.fofn updated_gtfs 8 --remove-genes HLA-DRB9,HLA-DPA3,MICB,HLA-DRB5,HLA-DRB6
 """
 
 from __future__ import annotations
