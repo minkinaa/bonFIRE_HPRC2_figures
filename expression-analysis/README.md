@@ -9,7 +9,7 @@ Prepare donor-specific CAT/ImmuAnnot reference annotations, align Kinnex full-le
 | 3 | [`build_pigeon_gene_matrix.py`](build_pigeon_gene_matrix.py) | Gene-level CPM matrix for both downstream R scripts |
 | 4a | [`individual_ASE.R`](individual_ASE.R) | Individual-variant ASE tables |
 | 4b | [`cis_ASE.R`](cis_ASE.R) | Cis-set ASE tables and Fig. 3i–j PDFs |
-| 5 | [`PairedExpressionAnalysis.R`](PairedExpressionAnalysis.R) [`lollipop.R`](lollipop.R)  | Graph individual-variant ASE results and Fig. 6e and Fig. 7e plots 
+| 5 | [`PairedExpressionAnalysis.R`](PairedExpressionAnalysis.R) [`lollipop.R`](lollipop.R)  | Graph individual-variant ASE results, Fig.  6d, 6e and Fig. 7e plots 
 
 Steps 4a and 4b can run independently once all four ASE inputs are ready.
 
