@@ -244,7 +244,7 @@ ase_variant_stats <- ase_variant_paired %>%
     },
     .groups = 'drop'
   ) %>%
-  # Intentionally no n_pairs >= 5 filter (matches the uploaded script).
+  # Intentionally no n_pairs >= 5 filter.
   mutate(
     distance_tss_kb = strand_signed_distance / 1000,
     abs_distance_tss_kb = abs_tss_distance / 1000,
