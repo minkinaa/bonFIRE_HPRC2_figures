@@ -123,14 +123,6 @@ Rscript "${scripts_dir}/cis_ASE.R"
 
 You can also edit the input and output paths in the configuration section at the top of each R script.
 
-### Individual-variant ASE
-
-Tests paired haplotype CPM across carriers for each interval, phased heterozygous variant, and nearby protein-coding gene. Tests require at least two paired observations and nonzero variance, with Benjamini–Hochberg correction across variant–gene tests. The script writes these tables to the working directory by default:
-
-- `individual_ase_variant_paired_unfiltered.tsv`
-- `individual_variant_support_unfiltered.tsv`
-- `individual_ase_variant_stats_unfiltered.tsv`
-
 ### Cis-set ASE and Fig. 3i–j
 
 Groups phased alleles into cis sets and tests paired haplotype CPM for nearby protein-coding genes with at least five paired donors. For driver peaks, the cis set must include a nominated driver variant. The script retains one cis set per peak based on usable paired measurements before Benjamini–Hochberg correction. It writes the following files to `out/` by default:
@@ -142,16 +134,24 @@ Groups phased alleles into cis sets and tests paired haplotype CPM for nearby pr
 - `cis_summary_ecdf_plot_and_table_transparent.pdf`
 - `cis_summary_cdf_difference_plot_and_table_transparent.pdf`
 
+### Individual-variant ASE
+
+Tests paired haplotype CPM across carriers for each interval, phased heterozygous variant, and nearby protein-coding gene. Tests require at least two paired observations and nonzero variance, with Benjamini–Hochberg correction across variant–gene tests. The script writes these tables to the working directory by default:
+
+- `individual_ase_variant_paired_unfiltered.tsv`
+- `individual_variant_support_unfiltered.tsv`
+- `individual_ase_variant_stats_unfiltered.tsv`
+
 ## 5. Graph results in R
 
 A. Boxplot graphs of per-gene allele-specific expression as percent change in cpm
 
-Takes as input `matrix_gene_nofilter.tsv` and a allele matrix .tsv derived from `target_snps.phased_ref_alt_hets.tsv` or HLA haplotypes (with columns sample, hap, and allele, where allele is either "REF" or "ALT"), and graphs box-and-whisker plots that display the percent change in cpm comparing ALT and REF haplotypes for each heterozygous individual. Can handle multiple genes at once. Also calculates the two tailed p value +/- BH multiple comparisons correction.
+Takes as input `matrix_gene_nofilter.tsv` and an `allele matrix.tsv` derived from `target_snps.phased_ref_alt_hets.tsv` or HLA haplotypes (with columns sample, hap, and allele, where allele is either "REF" or "ALT"), and graphs box-and-whisker plots that display the percent change in cpm comparing ALT and REF haplotypes for each heterozygous individual. Can handle multiple genes at once. Also calculates the two tailed p value +/- BH multiple comparisons correction.
 
 B. Lollipop graph of allele-specific expression in a given region
 
 Takes as input `individual_ase_variant_stats_unfiltered.tsv` and graphs each gene's mean allele-specific expression as a lollipop. 
 Stalk height indicates the mean of percent change in cpm [(ALT-REF)/REF per haplotype]
-Size and color of the dot indicate statistical significance (p value from individually calculated two tailed t-test and FDR after BH correction).
+Size and color of the dot indicate statistical significance (p-value from individually calculated two tailed t-test and FDR after BH correction).
 
 OpenAI’s Codex was used to assist with consolidating existing expression-analysis scripts and drafting the workflow documentation. Anthropic's Claude and Google's Gemini were used for the R code in 5. The authors are responsible for the released code and its outputs.
