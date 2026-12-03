@@ -9,7 +9,7 @@ Prepare donor-specific CAT/ImmuAnnot reference annotations, align Kinnex full-le
 | 3 | [`build_pigeon_gene_matrix.py`](build_pigeon_gene_matrix.py) | Gene-level CPM matrix for both downstream R scripts |
 | 4a | [`individual_ASE.R`](individual_ASE.R) | Individual-variant ASE tables |
 | 4b | [`cis_ASE.R`](cis_ASE.R) | Cis-set ASE tables and Fig. 3i–j PDFs |
-| 5 | [`PairedExpressionAnalysis.R`](PairedExpressionAnalysis.R) [`lollipop.R`](lollipop.R)  | Graph individual-variant ASE results, Fig.  6d, 6e and Fig. 7e plots 
+| 5 | [`PairedExpressionAnalysis.R`](PairedExpressionAnalysis.R) [`lollipop.R`](lollipop.R)  | Graph individual-variant ASE results, Fig. 6d, 6e and Fig. 7e plots 
 
 Steps 4a and 4b can run independently once all four ASE inputs are ready.
 
@@ -22,7 +22,7 @@ Steps 4a and 4b can run independently once all four ASE inputs are ready.
 | Gene expression matrix | Python 3.9 or later |
 | Individual-variant ASE | R and the packages `dplyr` (≥ 1.1.1), `tidyr`, `janitor`, `readr`, and `stringr` |
 | *Cis*-set ASE | The same R packages plus `ggplot2`, `gridExtra`, `survival`, and `scales`. PDF rendering uses R's Cairo support and requests Helvetica. |
-| Graphs | R and the packages `tidyverse` and `ggbeeswarm`
+| Graphs | R and the packages `tidyverse`, `ggbeeswarm`, and `ggrepel`
 
 All Python scripts use the standard library. Activate the corresponding module or Conda environment before each stage and check that the listed executables are on `PATH`.
 
@@ -148,10 +148,14 @@ A. Boxplot graphs of per-gene allele-specific expression as percent change in cp
 
 Takes as input `matrix_gene_nofilter.tsv` and an `allele matrix.tsv` derived from `target_snps.phased_ref_alt_hets.tsv` or HLA haplotypes (with columns sample, hap, and allele, where allele is either "REF" or "ALT"), and graphs box-and-whisker plots that display the percent change in cpm comparing ALT and REF haplotypes for each heterozygous individual. Can handle multiple genes at once. Also calculates the two tailed p value +/- BH multiple comparisons correction.
 
-B. Lollipop graph of allele-specific expression in a given region
+<b>To replicate Figure 6e, use [`XL9_hets_alleles.csv`](XL9_hets_alleles.csv). To replicate figure 7e, use [`LTR13_hets_alleles.csv`](LTR13_hets_alleles.csv)
+6d, 6e and Fig. 7e
 
-Takes as input `individual_ase_variant_stats_unfiltered.tsv` and graphs each gene's mean allele-specific expression as a lollipop. 
-Stalk height indicates the mean of percent change in cpm [(ALT-REF)/REF per haplotype]
+B. Lollipop graph of allele-specific expression in a given region 
+
+Takes as input [`individual_ase_variant_stats_unfiltered.tsv`](individual_ase_variant_stats_unfiltered.tsv) and graphs each gene's mean allele-specific expression as a lollipop.\
+<b>To replicate Fig. 7e, use variant `chr6:32622634:G>A`.</b>\
+Stalk height indicates the mean of percent change in cpm [(ALT-REF)/REF per haplotype].\
 Size and color of the dot indicate statistical significance (p-value from individually calculated two tailed t-test and FDR after BH correction).
 
 OpenAI’s Codex was used to assist with consolidating existing expression-analysis scripts and drafting the workflow documentation. Anthropic's Claude and Google's Gemini were used for the R code in 5. The authors are responsible for the released code and its outputs.
