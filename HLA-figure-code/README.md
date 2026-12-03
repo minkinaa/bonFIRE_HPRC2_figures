@@ -1,10 +1,11 @@
-This folder regenerates the HLA-related figures of the paper, other than the allele-specific expression figures covered in [ phylo-fire](https://github.com/vollgerlab/phylo-FIRE) and [expression-analysis](expression-analysis). It also contains directions to use Immuannot to call HLA haplotypes, which were required to localize and type HLA genes within each donor-specific assembly.
+This folder regenerates the HLA-related figures of the paper, other than the allele-specific expression figures covered in [phylo-fire](https://github.com/vollgerlab/phylo-FIRE) and [expression-analysis](expression-analysis). It also contains directions to use Immuannot to call HLA haplotypes, which were required to localize and type HLA genes within each donor-specific assembly.
 
 | Figure  | File | Description |
 |---|---|---|
 | Figure 5 |[Extended_Supp_Table1_MHC_drivers.xlsx](Extended_Supp_Table1_MHC_drivers.xlsx) | Additional information on the MHC driver peaks and variants |
-| Figure 7a | [LTR13_12kb.fa](LTR13_12kb.fa), [LTR13_12kb_coords.bed](LTR13_12kb_coords.bed) | `minimap2` and `fire-window` input files; visualized samples HG00621#2#CM087865.1, HG02135#1#CM088309.1, HG02132#1#CM086897.1 |
-| Supplementary Figure 6d | [DQB1_TSS-6+17+LTRs.fa](DQB1_TSS-6+17+LTRs.fa), [DQB1_TSS-6+17kb+LTRs.bed](DQB1_TSS-6+17kb+LTRs.bed) | `minimap2` and `fire-window` input files; visualized samples HG00621#2#CM087865.1, HG02135#1#CM088309.1, HG02132#1#CM086897.1 |
+| Figure 7a | [LTR13_12kb.fa](LTR13_12kb.fa), [LTR13_12kb_coords.bed](LTR13_12kb_coords.bed) | `minimap2` and `fire-window` input files; visualized samples HG00621#2#CM087865.1, HG02135#1#CM088309.1, & HG02132#1#CM086897.1 |
+| Figure 7b | [Data_7b_AOU.csv](Data_7b_AOU.csv) & [Data_7b_HPRC.csv](Data_7b_HPRC.csv) | Data tables with frequency of LTR13 in AllOfUs and LTR13 + HLA-DQB1 haplotype for HPRC samples |
+| Supplementary Figure 6d | [DQB1_TSS-6+17+LTRs.fa](DQB1_TSS-6+17+LTRs.fa), [DQB1_TSS-6+17kb+LTRs.bed](DQB1_TSS-6+17kb+LTRs.bed) | `minimap2` and `fire-window` input files; only includes samples HG00621#2#CM087865.1, HG02135#1#CM088309.1, & HG02132#1#CM086897.1 |
 
 Provided are the input .fa files for convenience; the start and end coordinates for `getseq_givencoord.py` can also be regenerated from the `fire-window` input coordinates if desired.
 
@@ -54,8 +55,8 @@ plotAVA(
  ## Fiber-seq pileup overlay
 [`fire-window`](https://github.com/mrvollger/fire-window) was used to pull Fiber-seq pileup data, which was then overlaid on the SVbyEye data using Adobe Illustrator. 
 
-1. Create pileup data from .cram files using `ft-pileup` ([detailed instructions](https://fiberseq.github.io/index.html)
-2. Run [`fire-window`] ([detailed instructions](https://github.com/mrvollger/fire-window)
+1. Create pileup data from .cram files using `ft-pileup` ([detailed instructions](https://fiberseq.github.io/index.html))
+2. Run [`fire-window`] ([detailed instructions](https://github.com/mrvollger/fire-window))
 - Input: .bed file containing chrom (contig ID), start, end, and path/to/pileup/data
 - Output: .pdf file with pileup data annotated by chrom:start-end. 
 3. Overlay in Adobe Illustrator: If the coordinates match exactly between the original coordinate .csv and the fire-window .bed input, the fire-window base line should match the SVbyEye coordinates, although sometimes pileup bins at the edges can overhang this line slightly. 
