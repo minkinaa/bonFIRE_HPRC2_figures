@@ -1,13 +1,11 @@
-This folder regenerates the HLA-related figures of the paper, other than the allele-specific expression figures covered in [expression-analysis](expression-analysis). It also contains directions to use Immuannot to call HLA haplotypes, which were required to localize and type\
-HLA genes within each donor-specific assembly.
-
-Provided are the input .fa files for convenience; the start and end coordinates for `getseq_givencoord.py` can be regenerated from the `fire-window` input coordinates if desired.
+This folder regenerates the HLA-related figures of the paper, other than the allele-specific expression figures covered in [ phylo-fire](https://github.com/vollgerlab/phylo-FIRE) and [expression-analysis](expression-analysis). It also contains directions to use Immuannot to call HLA haplotypes, which were required to localize and type HLA genes within each donor-specific assembly.
 
 | Figure  | File | Description |
 |---|---|---|
 | Figure 5 |[Extended_Supp_Table1_MHC_drivers.xlsx](Extended_Supp_Table1_MHC_drivers.xlsx) | Additional information on the MHC driver peaks and variants |
-| Figure 7a | [`LTR13_12kb.fa`](LTR13_12kb.fa), [`LTR13_12kb_coords.bed`](LTR13_12kb_coords.bed) | `minimap2` and `fire-window` input files; visualized samples HG00621#2#CM087865.1, HG02135#1#CM088309.1, HG02132#1#CM086897.1 |
-| Supplementary Figure 6d | [`DQB1_TSS-6+17+LTRs.fa`](DQB1_TSS-6+17+LTRs.fa), [`DQB1_TSS-6+17kb+LTRs.bed`](DQB1_TSS-6+17kb+LTRs.bed) | `minimap2` and `fire-window` input files; visualized samples HG00621#2#CM087865.1, HG02135#1#CM088309.1, HG02132#1#CM086897.1 |
+| Figure 7a | [LTR13_12kb.fa](LTR13_12kb.fa), [LTR13_12kb_coords.bed](LTR13_12kb_coords.bed) | `minimap2` and `fire-window` input files; visualized samples HG00621#2#CM087865.1, HG02135#1#CM088309.1, HG02132#1#CM086897.1 |
+| Supplementary Figure 6d | [DQB1_TSS-6+17+LTRs.fa](DQB1_TSS-6+17+LTRs.fa), [DQB1_TSS-6+17kb+LTRs.bed](DQB1_TSS-6+17kb+LTRs.bed) | `minimap2` and `fire-window` input files; visualized samples HG00621#2#CM087865.1, HG02135#1#CM088309.1, HG02132#1#CM086897.1 |
+Provided are the input .fa files for convenience; the start and end coordinates for `getseq_givencoord.py` can also be regenerated from the `fire-window` input coordinates if desired.
 
 ## HLA allele calling with Immuannot
 [Immuannot](https://pubmed.ncbi.nlm.nih.gov/38328160/) available at [https://github.com/YingZhou001/Immuannot](https://github.com/YingZhou001/Immuannot)
@@ -16,19 +14,20 @@ Provided are the input .fa files for convenience; the start and end coordinates 
 - Reference directory: Data-2024Feb02 (IMGT database, provided with Immuannot package)
 - Output: single main isoform annotation as .gtf.gz + intermediate files
   
-A summarized list of all final haplotype calls, by ImmuAnnot for the HPRC samples, with gene start/end locations in native assembly space, is available at [
+[Immuannot_HPRC_summary.csv](Immuannot_HPRC_summary.csv) is a summarized list of all haplotype calls + gene start/end locations for the HPRC samples + CHM13, GRCh38, HG002, and HG005 in native assembly space for convenience.
 
 ## All vs all alignment with minimap2
 1. Create input csv file with the sequence to pull in each assembly's native coordinate system\
-      The following columns are required: filename.fa, contig_id, start, end<p>
+      The following columns are required: filename.fa, contig_id, start, end\
+      Immuannot provides coordinates for genes, exons, introns, and other features.<p>
 
-2. Pull fasta from alignments for given coordinates in each using getseq_givencoord.py, which requires the following:
+3. Pull fasta from alignments for given coordinates in each using getseq_givencoord.py, which requires the following:
    - Directory of assemblies (edit in .py file)
-   - Input CSV file (user prompt)
+   - Input CSV file (user prompt) from #1
    - Output file name (user prompt)
    - Cushion (user prompt) -- symmetrical padding on either side of coordinates given, can use "0".<p>
-3. Getseq_givencoord.py produces a joint fasta file ('input.fa' here) with sequence from every assembly in the directory.<p>
-4. All vs all alignment using minimap:\
+4. Getseq_givencoord.py produces a joint fasta file ('input.fa' here) with sequence from every assembly in the directory.<p>
+5. All vs all alignment using minimap:\
    `minimap2 -t ‘nproc’ -x asm20 -c --eqx -D -P --dual=no input.fa intput.fa > output.paf`
 
 ## SVbyEye visualization in R
@@ -52,7 +51,10 @@ plotAVA(
 )
  ```
  ## Fiber-seq pileup overlay
-[`fire-window`](https://github.com/mrvollger/fire-window) was used to pull Fiber-seq pileup data, which was then overlaid on the SVbyEye data using Adobe Illustrator. If the coordinates match exactly between the original coordinate .csv and the fire-window .bed input, the fire-window base line should match the SVbyEye coordinates, although sometimes pileup bins at the edges can overhang this line slightly. Detailed instructions to run `fire-window` are at the github link, but briefly:
+[`fire-window`](https://github.com/mrvollger/fire-window) was used to pull Fiber-seq pileup data, which was then overlaid on the SVbyEye data using Adobe Illustrator. 
 
+1. Create pileup data from .cram files using `ft-pileup` ([detailed instructions](https://fiberseq.github.io/index.html)
+2. Run [`fire-window`] ([detailed instructions](https://github.com/mrvollger/fire-window)
 - Input: .bed file containing chrom (contig ID), start, end, and path/to/pileup/data
 - Output: .pdf file with pileup data annotated by chrom:start-end. 
+3. Overlay in Adobe Illustrator: If the coordinates match exactly between the original coordinate .csv and the fire-window .bed input, the fire-window base line should match the SVbyEye coordinates, although sometimes pileup bins at the edges can overhang this line slightly. 
