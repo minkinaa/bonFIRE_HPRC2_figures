@@ -1,9 +1,17 @@
+This folder regenerates the SVbyEye figures of the paper: Figure 7a and Supplementary Figure 6d.\
+It also contains directions to use Immuannot to call HLA haplotypes, which were required to localize and type\
+HLA genes within each donor-specific assembly.
+
+Figure 7a input: LTR13_coords.csv & LTR13_12kb_coords.bed
+Samples visualized: HG00621#2#CM087865.1, HG02135#1#CM088309.1, HG02132#1#CM086897.1
+Supplementary Figure 6d input: DQB1_TSS-6+17+LTRs.fa
+
 ## HLA allele calling with Immuannot
 [Immuannot](https://pubmed.ncbi.nlm.nih.gov/38328160/) available at [https://github.com/YingZhou001/Immuannot](https://github.com/YingZhou001/Immuannot)
 
 Input: haplotype assemblies in .fa format\
 Reference directory: Data-2024Feb02 (IMGT database, provided with Immuannot package)\
-Output: single main isoform annotation<p>
+Output: single main isoform annotation as .gtf.gz + intermediate files<p>
 A summarized list of all final haplotype calls, by ImmuAnnot for the HPRC samples, with gene start/end locations in native assembly space, is available on [Zenodo link]
 
 ## All vs all alignment with minimap2
@@ -39,3 +47,5 @@ plotAVA(
   perc.identity.breaks = c(90, 95, 99, 99.9)
 )
  ```
+ ## Fiber-seq pileup overlay
+ Pileup data was 
