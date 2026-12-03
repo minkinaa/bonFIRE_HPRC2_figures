@@ -148,8 +148,7 @@ A. Boxplot graphs of per-gene allele-specific expression as percent change in cp
 
 Takes as input `matrix_gene_nofilter.tsv` and an `allele matrix.tsv` derived from `target_snps.phased_ref_alt_hets.tsv` or HLA haplotypes (with columns sample, hap, and allele, where allele is either "REF" or "ALT"), and graphs box-and-whisker plots that display the percent change in cpm comparing ALT and REF haplotypes for each heterozygous individual. Can handle multiple genes at once. Also calculates the two tailed p value +/- BH multiple comparisons correction.
 
-<b>To replicate Figure 6e, use [`XL9_hets_alleles.csv`](XL9_hets_alleles.csv). To replicate figure 7e, use [`LTR13_hets_alleles.csv`](LTR13_hets_alleles.csv)
-6d, 6e and Fig. 7e
+<b>To replicate Figure 6e, use [`XL9_hets_alleles.csv`](XL9_hets_alleles.csv). To replicate figure 7e, use [`LTR13_hets_alleles.csv`](LTR13_hets_alleles.csv) 6d, 6e and Fig. 7e</b>
 
 B. Lollipop graph of allele-specific expression in a given region 
 
