@@ -1,0 +1,2 @@
+locus	insert_length_bp	y_max_pct	plasmid_backbone_fire_pct	motif	jaspar_id	motif_strand	motif_start_bp_from_5prime	motif_end_bp_from_5prime	genomic_reads	genomic_samples
+LTR13	1004	90	4.316	CTCF	MA0139.2	+	688	703	40	HG02132_PS00978_PacBio:16;HG02486_PS00981_PacBio:8;HG02886_PS00985_PacBio:16

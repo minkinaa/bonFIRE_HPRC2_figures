@@ -1,7 +1,8 @@
 # Plasmid Fiber-seq: figure code and data
 
-This folder regenerates the plasmid Fiber-seq figures of the paper: **Fig. 4** (a–e) and **Supplementary Fig. 4**
-(a–i). It recomputes every statistic and redraws every data panel from small data tables. 
+This folder regenerates the plasmid Fiber-seq figures of the paper: **Fig. 4** (a–e), **Supplementary Fig. 4**
+(a–i) and the **XL9 and LTR13 locus figures**. It recomputes every statistic and redraws every data panel from small
+data tables.
 
 ## Run
 
@@ -11,20 +12,24 @@ conda activate plasmid-fiberseq-figures
 bash run_all.sh
 ```
 
-This takes about 20 seconds on one CPU. The panels are written to `output/main_figure/` and
-`output/supplementary_figure/` as PDF with editable text, plus a PNG preview. Each figure folder also gets:
+This takes about 30 seconds on one CPU. The panels are written to `output/main_figure/`,
+`output/supplementary_figure/` and `output/locus_figures/` as PDF with editable text, plus a PNG preview. Each
+figure folder also gets:
 
 - `statistics.tsv`: every number shown in the figure or its legend, formatted as in the figure, with the unrounded
   value, the n and the test;
 - the per-peak calls behind the plots, for example `peak_calls.tsv`, which gives the accessible alleles, the
-  informative peaks and the Fisher q-value of each peak.
+  informative peaks and the Fisher q-value of each peak, and `xl9_molecule_calls.tsv`, which gives the CTCF and NFI
+  binding call of each XL9 molecule.
 
 ## Layout
 
 ```
 main_figure/            Fig. 4: data/, statistics.py, one script per panel
 supplementary_figure/   Supplementary Fig. 4: data/, statistics.py, one script per panel
+locus_figures/          XL9 and LTR13 locus figures: data/, statistics.py, one script per figure
 plotstyle.py            shared style (sizes, palette) and helpers
+locus_tracks.py         drawing shared by the locus-track figures (Fig. 4d, e, XL9 and LTR13 tracks)
 references/             plasmid reference sequences for the SRA reads (see references/README.md)
 upstream/               the scripts that made the data tables from the reads (for reading; see upstream/README.md)
 fonts/                  Arimo (Arial metrics; SIL Open Font License), used when Arial is not installed
@@ -47,6 +52,10 @@ scripts also read `main_figure/data/` and its calls (panels b–g use the same p
 | Supp. f, g | `suppfg_driver_haplotype_effect.py` | `suppfg.pdf` | `four_allele_peaks.tsv` | likelihood-ratio tests with overdispersion, BH; Pearson r |
 | Supp. h | `supph_ctcf_motif.py` | `supph.pdf` | `motif_footprint_peaks.tsv` | Fisher exact, BH |
 | Supp. i | `suppi_nonctcf_motif.py` | `suppi.pdf` | `motif_footprint_peaks.tsv` | two-sided exact binomial |
+| XL9 single molecules | `locus_figures/xl9_single_molecules.py` | `xl9_molecules.pdf` | `xl9_molecules.tsv`, `xl9_molecule_features.tsv` | none (binding-state counts) |
+| XL9 co-binding | `locus_figures/xl9_single_molecules.py` | `xl9_cobinding.pdf` | as above | conditional maximum-likelihood odds ratio, exact 95% CI, two-sided Fisher exact |
+| XL9 tracks | `locus_figures/xl9_tracks.py` | `xl9_tracks.pdf` | `xl9_tracks.tsv`, `xl9_variants.tsv`, `xl9_motifs.tsv`, `MA1527.2.meme` | none |
+| LTR13 tracks | `locus_figures/ltr13_tracks.py` | `ltr13_tracks.pdf` | `ltr13_tracks.tsv`, `ltr13_locus.tsv` | none |
 
 The exact rules are in each `statistics.py` header.
 
@@ -68,6 +77,11 @@ difference in that share.
 | `supplementary_figure/data/library_*.tsv` | | full-length reads per construct (±SV40, before / after transfection); nucleosomes per read; plasmid vs genomic reads after PlasmidSafe |
 | `supplementary_figure/data/hek293t_loci.tsv` | 2,501 peaks | HEK293T genotype at the peak; reads and FIRE reads of each natural allele (all library peaks: the BH correction ran over every comparable one) |
 | `supplementary_figure/data/motif_footprint_peaks.tsv` | 439 peaks | strongest driver-altered motif (CTCF first), gained / lost; reads and footprint reads over the motif on the alleles with and without the driver variant |
+| `locus_figures/data/xl9_molecules.tsv` | 946 molecules | XL9 plasmid reads spanning both motif cores: allele, read name, aligned span, row in the published stacks |
+| `locus_figures/data/xl9_molecule_features.tsv` | per feature | FiberHMM footprints (with length) and accessible patches (MSPs) of each molecule inside the plotted window, contig coordinates |
+| `locus_figures/data/xl9_alleles.tsv`, `xl9_motif_cores.tsv` | 4, 2 | allele labels (haplotype, rs9271562 base, natural / synthetic, motifs intact / disrupted); the CTCF and NFI cores used for the binding calls |
+| `locus_figures/data/xl9_tracks.tsv`, `xl9_variants.tsv`, `xl9_motifs.tsv`, `xl9_locus.tsv` | per base | as the Fig. 4d, e tables, in bp from the driver variant; variant lines per allele; the CTCF and NFI motifs and the sequences under their logos |
+| `locus_figures/data/ltr13_tracks.tsv`, `ltr13_locus.tsv` | per base | % reads with FIRE / with a TF footprint over the LTR13, genomic and plasmid, in bp from the LTR13 5' end; reads behind each track; CTCF motif position |
 
 ## Raw data and software
 

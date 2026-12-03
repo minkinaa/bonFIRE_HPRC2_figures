@@ -1,0 +1,5 @@
+allele	haplotype	rs9271562	kind	ctcf_motif	nfi_motif
+nondriver_minus	G	G	natural	intact	intact
+driver_minus	A	G	synthetic	intact	disrupted
+nondriver_plus	G	A	synthetic	disrupted	intact
+driver_plus	A	A	natural	disrupted	disrupted

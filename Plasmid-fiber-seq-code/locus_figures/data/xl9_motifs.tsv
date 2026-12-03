@@ -1,0 +1,3 @@
+motif	jaspar_id	strand	start_bp	end_bp	driver_plus_seq	nondriver_minus_seq
+CTCF	MA0139.2	+	-9	6	CTCCAGCAGGAGGCTCT	CTCCAGCAGGGGGCTCT
+NFI	MA1527.2	-	24	39	GTCAGCTGGATTCCAAT	GTTGGCTGGGTTCCAAT

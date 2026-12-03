@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Recompute every statistic and redraw every data panel of Fig. 4 and Supplementary Fig. 4 into output/.
-# About 20 seconds on one CPU. Compare output/ with the figures (see README.md).
+# Recompute every statistic and redraw every data panel of Fig. 4, Supplementary Fig. 4 and the XL9 and LTR13 locus
+# figures into output/. About 30 seconds on one CPU.
 set -euo pipefail
 cd "$(dirname "$0")"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -18,4 +18,9 @@ $PY supplementary_figure/suppe_reads_with_fire.py
 $PY supplementary_figure/suppfg_driver_haplotype_effect.py
 $PY supplementary_figure/supph_ctcf_motif.py
 $PY supplementary_figure/suppi_nonctcf_motif.py
+
+$PY locus_figures/statistics.py
+$PY locus_figures/xl9_single_molecules.py
+$PY locus_figures/xl9_tracks.py
+$PY locus_figures/ltr13_tracks.py
 
