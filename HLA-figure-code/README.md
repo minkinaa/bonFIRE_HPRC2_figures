@@ -1,21 +1,41 @@
-##HLA allele calling with Immuannot
-from https://github.com/YingZhou001/Immuannot
+## HLA allele calling with Immuannot
+[Immuannot](https://pubmed.ncbi.nlm.nih.gov/38328160/) available at [https://github.com/YingZhou001/Immuannot](https://github.com/YingZhou001/Immuannot)
 
-Input: haplotype assemblies in .fa format
-Reference directory: Data-2024Feb02 (IMGT database, provided with Immuannot package)
-Output: single main isoform annotation
-A summarized list of all final haplotype calls, by ImmuAnnot for the HPRC samples, with gene start/end locations in native assembly space, is available on _______.
+Input: haplotype assemblies in .fa format\
+Reference directory: Data-2024Feb02 (IMGT database, provided with Immuannot package)\
+Output: single main isoform annotation<p>
+A summarized list of all final haplotype calls, by ImmuAnnot for the HPRC samples, with gene start/end locations in native assembly space, is available on [Zenodo link]
 
-##Alignment with minimap2
-1. Pulled fasta from alignments for given coordinates in each using getseq_givencoord.py (below)
-   Input CSV file requires ****
-3. All vs all alignment using minimap:
-   minimap2 -t ‘nproc’ -x asm20 -c --eqx -D -P --dual=no input.fa intput.fa > output.paf
+## All vs all alignment with minimap2
+1. Create input csv file with the sequence to pull in each assembly's native coordinate system\
+      The following columns are required: filename.fa, contig_id, start, end<p>
+
+2. Pull fasta from alignments for given coordinates in each using getseq_givencoord.py, which requires the following:
+   - Directory of assemblies (edit in .py file)
+   - Input CSV file (user prompt)
+   - Output file name (user prompt)
+   - Cushion (user prompt) -- symmetrical padding on either side of coordinates given, can use "0".<p>
+3. Getseq_givencoord.py produces a joint fasta file ('input.fa' here) with sequence from every assembly in the directory.<p>
+4. All vs all alignment using minimap:\
+   `minimap2 -t ‘nproc’ -x asm20 -c --eqx -D -P --dual=no input.fa intput.fa > output.paf`
 
 ## SVbyEye visualization in R
-library(SVbyEye)
-library(ggplot2)
+[SVbyEye](https://academic.oup.com/bioinformatics/article/41/6/btaf332/8157875) available at [https://github.com/daewoooo/SVbyEye](https://github.com/daewoooo/SVbyEye)<p>
 
-paf.table <- readPaf(paf.file = "output.paf")
-seqnames.order <-c("HG02257#2#CM089260.1", "HG02486#2#CM088219.1", ...) # contigs to include in the order shown; optional
-plotAVA(paf.table = paf.table, binsize = 100, seqnames.order = seqnames.order, perc.identity.breaks = c(90, 95, 99, 99.9))
+The following basic code was used (with binsize changed based on overall size of alignment):
+```
+ library(SVbyEye)
+ library(ggplot2)
+
+ paf.table <- readPaf(paf.file = "output.paf")
+
+ #Optional: contigs to include in order shown
+ seqnames.order <-c("HG02257#2#CM089260.1", "HG02486#2#CM088219.1", ...)
+
+plotAVA(
+  paf.table = paf.table,
+  binsize = 100,
+  seqnames.order = seqnames.order,
+  perc.identity.breaks = c(90, 95, 99, 99.9)
+)
+ ```
