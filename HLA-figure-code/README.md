@@ -5,6 +5,7 @@ This folder regenerates the HLA-related figures of the paper, other than the all
 | Figure 5 |[Extended_Supp_Table1_MHC_drivers.xlsx](Extended_Supp_Table1_MHC_drivers.xlsx) | Additional information on the MHC driver peaks and variants |
 | Figure 7a | [LTR13_12kb.fa](LTR13_12kb.fa), [LTR13_12kb_coords.bed](LTR13_12kb_coords.bed) | `minimap2` and `fire-window` input files; visualized samples HG00621#2#CM087865.1, HG02135#1#CM088309.1, HG02132#1#CM086897.1 |
 | Supplementary Figure 6d | [DQB1_TSS-6+17+LTRs.fa](DQB1_TSS-6+17+LTRs.fa), [DQB1_TSS-6+17kb+LTRs.bed](DQB1_TSS-6+17kb+LTRs.bed) | `minimap2` and `fire-window` input files; visualized samples HG00621#2#CM087865.1, HG02135#1#CM088309.1, HG02132#1#CM086897.1 |
+
 Provided are the input .fa files for convenience; the start and end coordinates for `getseq_givencoord.py` can also be regenerated from the `fire-window` input coordinates if desired.
 
 ## HLA allele calling with Immuannot
