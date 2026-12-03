@@ -1,18 +1,22 @@
-This folder regenerates the SVbyEye figures of the paper: Figure 7a and Supplementary Figure 6d.\
-It also contains directions to use Immuannot to call HLA haplotypes, which were required to localize and type\
+This folder regenerates the HLA-related figures of the paper, other than the allele-specific expression figures covered in [expression-analysis](expression-analysis). It also contains directions to use Immuannot to call HLA haplotypes, which were required to localize and type\
 HLA genes within each donor-specific assembly.
 
-Figure 7a input: LTR13_coords.csv & LTR13_12kb_coords.bed
-Samples visualized: HG00621#2#CM087865.1, HG02135#1#CM088309.1, HG02132#1#CM086897.1
-Supplementary Figure 6d input: DQB1_TSS-6+17+LTRs.fa
+Provided are the input .fa files for convenience; the start and end coordinates for `getseq_givencoord.py` can be regenerated from the `fire-window` input coordinates if desired.
+
+| Figure  | File | Description |
+|---|---|---|
+| Figure 5 |[Extended_Supp_Table1_MHC_drivers.xlsx](Extended_Supp_Table1_MHC_drivers.xlsx) | Additional information on the MHC driver peaks and variants |
+| Figure 7a | [`LTR13_12kb.fa`](LTR13_12kb.fa), [`LTR13_12kb_coords.bed`](LTR13_12kb_coords.bed) | `minimap2` and `fire-window` input files; visualized samples HG00621#2#CM087865.1, HG02135#1#CM088309.1, HG02132#1#CM086897.1 |
+| Supplementary Figure 6d | [`DQB1_TSS-6+17+LTRs.fa`](DQB1_TSS-6+17+LTRs.fa), [`DQB1_TSS-6+17kb+LTRs.bed`](DQB1_TSS-6+17kb+LTRs.bed) | `minimap2` and `fire-window` input files; visualized samples HG00621#2#CM087865.1, HG02135#1#CM088309.1, HG02132#1#CM086897.1 |
 
 ## HLA allele calling with Immuannot
 [Immuannot](https://pubmed.ncbi.nlm.nih.gov/38328160/) available at [https://github.com/YingZhou001/Immuannot](https://github.com/YingZhou001/Immuannot)
 
-Input: haplotype assemblies in .fa format\
-Reference directory: Data-2024Feb02 (IMGT database, provided with Immuannot package)\
-Output: single main isoform annotation as .gtf.gz + intermediate files<p>
-A summarized list of all final haplotype calls, by ImmuAnnot for the HPRC samples, with gene start/end locations in native assembly space, is available on [Zenodo link]
+- Input: haplotype assemblies in .fa format
+- Reference directory: Data-2024Feb02 (IMGT database, provided with Immuannot package)
+- Output: single main isoform annotation as .gtf.gz + intermediate files
+  
+A summarized list of all final haplotype calls, by ImmuAnnot for the HPRC samples, with gene start/end locations in native assembly space, is available at [
 
 ## All vs all alignment with minimap2
 1. Create input csv file with the sequence to pull in each assembly's native coordinate system\
@@ -48,4 +52,7 @@ plotAVA(
 )
  ```
  ## Fiber-seq pileup overlay
- Pileup data was 
+[`fire-window`](https://github.com/mrvollger/fire-window) was used to pull Fiber-seq pileup data, which was then overlaid on the SVbyEye data using Adobe Illustrator. If the coordinates match exactly between the original coordinate .csv and the fire-window .bed input, the fire-window base line should match the SVbyEye coordinates, although sometimes pileup bins at the edges can overhang this line slightly. Detailed instructions to run `fire-window` are at the github link, but briefly:
+
+- Input: .bed file containing chrom (contig ID), start, end, and path/to/pileup/data
+- Output: .pdf file with pileup data annotated by chrom:start-end. 
