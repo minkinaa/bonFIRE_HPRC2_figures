@@ -30,6 +30,7 @@ supplementary_figure/   Supplementary Fig. 4: data/, statistics.py, one script p
 locus_figures/          XL9 and LTR13 locus figures: data/, statistics.py, one script per figure
 plotstyle.py            shared style (sizes, palette) and helpers
 locus_tracks.py         drawing shared by the locus-track figures (Fig. 4d, e, XL9 and LTR13 tracks)
+supplementary_table/    the designed oligo library as a table (see supplementary_table/README.md)
 references/             plasmid reference sequences for the SRA reads (see references/README.md)
 upstream/               the scripts that made the data tables from the reads (for reading; see upstream/README.md)
 fonts/                  Arimo (Arial metrics; SIL Open Font License), used when Arial is not installed
@@ -82,6 +83,12 @@ difference in that share.
 | `locus_figures/data/xl9_alleles.tsv`, `xl9_motif_cores.tsv` | 4, 2 | allele labels (haplotype, rs9271562 base, natural / synthetic, motifs intact / disrupted); the CTCF and NFI cores used for the binding calls |
 | `locus_figures/data/xl9_tracks.tsv`, `xl9_variants.tsv`, `xl9_motifs.tsv`, `xl9_locus.tsv` | per base | as the Fig. 4d, e tables, in bp from the driver variant; variant lines per allele; the CTCF and NFI motifs and the sequences under their logos |
 | `locus_figures/data/ltr13_tracks.tsv`, `ltr13_locus.tsv` | per base | % reads with FIRE / with a TF footprint over the LTR13, genomic and plasmid, in bp from the LTR13 5' end; reads behind each track; CTCF motif position |
+
+## Supplementary table
+
+`supplementary_table/` holds the oligo pool as submitted to Twist Bioscience: 6,000 oligos across the 2,501 designed
+loci, with the ordered sequence, the allele role and the CHM13 coordinates of each, as a workbook and as the two
+sheets in TSV. It is design information, not an output of the figure code, so `run_all.sh` does not touch it.
 
 ## Raw data and software
 
